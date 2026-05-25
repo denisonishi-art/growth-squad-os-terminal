@@ -1,0 +1,51 @@
+{
+  "system_health": {
+    "orbitax_ga4": "CONNECTED",
+    "adbeta_ga4": "CONNECTED",
+    "seo_monitor": "ACTIVE (02:00)",
+    "pixels": "✓ BOTH LIVE",
+    "stripe": "ONLINE",
+    "unifying_p": "GEMINI 3.5 FLASH"
+  },
+  "metrics": {
+    "orbitax": {
+      "users": "07",
+      "sessions": "24",
+      "avg_duration": "3m 00s"
+    },
+    "adbeta": {
+      "users": "04",
+      "sessions": "07",
+      "avg_duration": "3m 21s"
+    },
+    "orquestrated_agents": "15"
+  },
+  "timeline": [
+    {
+      "time": "09:28",
+      "type": "Orbitax",
+      "desc": "trial_start integrado e deployado nas páginas home de forma bem-sucedida."
+    },
+    {
+      "time": "09:25",
+      "type": "Orbitax",
+      "desc": "index.html do app modificado para interceptação de visitantes diretos com sessionStorage."
+    },
+    {
+      "time": "09:12",
+      "type": "System",
+      "desc": "Gateway do Hermes migrado com sucesso para google/gemini-3.5-flash."
+    }
+  ],
+  "leads": [
+    {
+      "name": "Clinica SkinSP",
+      "source": "Orbitax",
+      "origin": "App direct view",
+      "tag": "Assinatura Plus",
+      "tag_style": "green",
+      "desc": "Assinatura do plano Plus confirmada via webhook do Stripe após trial de 10 minutos."
+    }
+  ],
+  "approval_items": []
+}
