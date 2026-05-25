@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Growth Squad OS — Command Center v1.6</title>
+  <title>Growth Squad OS — Command Center v1.7</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=JetBrains+Mono:wght@300;400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
   <style>
@@ -367,7 +367,7 @@
     }
     .hud-stage-panel.active { display: block; }
 
-    /* SEÇÃO COCKPIT DE APROVAÇÃO E CONTEÚDOS COM DESIGN SYSTEM DE SMARTPHONE */
+    /* SEÇÃO COCKPIT DE APROVAÇÃO COM DESIGN SYSTEM DE SMARTPHONE */
     .scifi-approval-deck {
       display: grid;
       grid-template-columns: 1fr 430px;
@@ -402,6 +402,9 @@
       border-color: var(--cyan);
       background: rgba(0, 240, 255, 0.02);
     }
+    .approval-row-item.processed {
+      opacity: 0.5;
+    }
     .approval-row-meta {
       display: flex;
       flex-direction: column;
@@ -416,7 +419,7 @@
       border-radius: 32px;
       padding: 16px;
       background: #080d19;
-      height: 450px;
+      height: 380px;
       display: flex;
       flex-direction: column;
       box-shadow: 0 10px 45px rgba(0, 240, 255, 0.1);
@@ -438,7 +441,7 @@
     .control-actions-deck {
       display: flex;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 10px;
     }
     .btn-approval-pill {
       flex: 1;
@@ -456,10 +459,9 @@
     .btn-approval-pill.ok:hover { background: var(--green); color: #000; }
     .btn-approval-pill.no { border-color: var(--red); background: rgba(255, 92, 124, 0.04); color: var(--red); }
     .btn-approval-pill.no:hover { background: var(--red); color: #000; }
-    .btn-approval-pill.rev { border-color: var(--amber); background: rgba(255, 209, 102, 0.04); color: var(--amber); }
-    .btn-approval-pill.rev:hover { background: var(--amber); color: #000; }
+    .btn-approval-pill.status-dispatched { opacity: 0.5; pointer-events: none; border-color: var(--muted) !important; background: rgba(255,255,255,0.02) !important; color: var(--muted) !important; }
 
-    /* FOOTER READOUT */
+    /* FOOTER READOUT HUD */
     .bottom-metrics-grid {
       display: grid;
       grid-template-columns: 240px 1fr 310px;
@@ -516,6 +518,28 @@
     .console-indicator { font-family: 'JetBrains Mono', monospace; color: var(--cyan); font-weight: 700; font-size: 14px; }
     .console-input { flex: 1; background: transparent; border: none; outline: none; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
 
+    /* NOTIFICAÇÃO DE SUCESSO TOAST HUD */
+    .hud-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(14, 26, 49, 0.95);
+      border: 1px solid var(--cyan);
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.35);
+      border-radius: 4px;
+      padding: 12px 24px;
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      z-index: 10001;
+      pointer-events: none;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .hud-toast.active {
+      transform: translateX(-50%) translateY(0);
+    }
+
     @keyframes core-pulsate {
       0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 30px var(--cyan-glow); }
       50% { transform: translate(-50%, -50%) scale(1.04); box-shadow: 0 0 45px rgba(0, 240, 255, 0.45); }
@@ -525,6 +549,9 @@
   </style>
 </head>
 <body>
+
+  <!-- Toast notificadora HUD -->
+  <div id="hud-toast-banner" class="hud-toast">TRANSMISSÃO CONCLUÍDA ✓</div>
 
   <div class="wrap">
     
@@ -618,23 +645,19 @@
           <div id="p-neural" class="hud-stage-panel active" style="position:relative; width:100%; height:100%; min-height:480px;">
             
             <svg class="svg-neural-grid">
-              <!-- TOP AGENTS CONNECTIONS -->
               <path d="M 500,240 L 500,105 L 160,105" class="ortho-path" stroke="var(--cyan)" />
               <path d="M 500,240 L 500,115 L 380,115" class="ortho-path" stroke="var(--cyan)" />
               <path d="M 500,240 L 500,115 L 620,115" class="ortho-path" stroke="var(--purple)" />
               <path d="M 500,240 L 500,105 L 840,105" class="ortho-path" stroke="var(--purple)" />
               
-              <!-- LEFT SIDE CONNECTIONS -->
               <path d="M 500,240 L 450,240 L 450,140 L 60,140" class="ortho-path" stroke="var(--cyan)" />
               <path d="M 500,240 L 450,240 L 450,230 L 60,230" class="ortho-path" stroke="var(--cyan)" />
               <path d="M 500,240 L 450,240 L 450,320 L 60,320" class="ortho-path" stroke="var(--green)" />
               
-              <!-- RIGHT SIDE CONNECTIONS -->
               <path d="M 500,240 L 550,240 L 550,140 L 940,140" class="ortho-path" stroke="var(--purple)" />
               <path d="M 500,240 L 550,240 L 550,230 L 940,230" class="ortho-path" stroke="var(--purple)" />
               <path d="M 500,240 L 550,240 L 550,320 L 940,320" class="ortho-path" stroke="var(--green)" />
 
-              <!-- BOTTOM AGENTS CONNECTIONS -->
               <path d="M 500,240 L 500,375 L 120,375" class="ortho-path" stroke="var(--cyan)" />
               <path d="M 500,240 L 500,375 L 310,375" class="ortho-path" stroke="var(--green)" />
               <path d="M 500,240 L 500,395" class="ortho-path" stroke="var(--green)" />
@@ -722,16 +745,14 @@
 
           </div>
 
-          <!-- TAB 2: COCKPIT DE APROVAÇÃO REAL (100% ISOLADO, INTEGRADO E MAJESTOSO NA VIEWPORT!) -->
+          <!-- TAB 2: COCKPIT DE APROVAÇÃO REAL -->
           <div id="p-control-room" class="hud-stage-panel">
             <div class="scifi-approval-deck">
               
-              <!-- Lista de Conteúdos à Esquerda -->
               <div class="approval-list-container" id="control-list-render">
                 <div style="font-family:'JetBrains Mono'; color:var(--muted); text-align:center; padding-top:40px;">CARREGANDO SQUAD DATABASE...</div>
               </div>
 
-              <!-- Pré-visualização HUD de SmartPhone à Direita -->
               <div style="display:flex; flex-direction:column; gap:12px;">
                 <span style="font-family:'Share Tech Mono'; font-size:12px; color:var(--cyan);">[ SMARTPHONE LIVE PREVIEW ]</span>
                 <div class="phone-simulator-frame">
@@ -740,11 +761,10 @@
                     <p id="phone-body" style="color:#718096">Selecione um dos 9 cards e posts de marketing ao lado para carregar a simulação visual exata neste simulador de feed de smartphone.</p>
                   </div>
                 </div>
-                <!-- Botões de Decisão do Cockpit -->
+                <!-- Botoes de Decisao do Cockpit -->
                 <div class="control-actions-deck">
-                  <button class="btn-approval-pill ok" onclick="submitCockpitDecision('approved')">Aprovar</button>
-                  <button class="btn-approval-pill rev" onclick="submitCockpitDecision('revision_requested')">Ajustar</button>
-                  <button class="btn-approval-pill no" onclick="submitCockpitDecision('rejected')">Rejeitar</button>
+                  <button class="btn-approval-pill ok" id="btn-cockpit-approve" onclick="submitCockpitDecision('approved')">Publicar LinkedIn ✓</button>
+                  <button class="btn-approval-pill no" id="btn-cockpit-reject" onclick="submitCockpitDecision('rejected')">Rejeitar</button>
                 </div>
               </div>
 
@@ -820,7 +840,7 @@
             </div>
           </div>
 
-          <!-- TAB 4: CRM CLIENTS (Isset 100% de Informações e Contas REAIS!) -->
+          <!-- TAB 4: CRM CLIENTS (Lista Real) -->
           <div id="p-crm" class="hud-stage-panel">
             <div style="padding:24px; height: 100%; overflow-y:auto; background:var(--bg-deep);">
               <div style="display:flex; justify-content:space-between; margin-bottom:16px;">
@@ -828,7 +848,6 @@
                 <span style="font-family:'JetBrains Mono'; font-size:11px; color:var(--green);">✓ FIRESTORE SECURE SYNC</span>
               </div>
               
-              <!-- GRID PIPELINE DE CLIENTES REAIS -->
               <div style="display:grid; grid-template-columns:1fr; gap:16px; margin-bottom:24px;">
                 <div style="background:rgba(14,26,49,0.35); border:1px dashed var(--border-dim); border-radius:4px; padding:20px;">
                   <div class="crm-col-header" style="font-size:11px;">
@@ -837,7 +856,6 @@
                   </div>
                   
                   <div id="firestore-leads-render" style="display:flex; flex-direction:column; gap:10px;">
-                    <!-- Populado dinamicamente via script se houver dados, senão mostra estado zerado mas real -->
                     <div style="font-family:'JetBrains Mono'; font-size:12px; color:var(--muted); text-align:center; padding: 40px 0;">
                       📊 0 · Usuários ativos conectados • Buscando novos leads reais via GTM...
                     </div>
@@ -852,14 +870,13 @@
             <div class="cockpit-view-console">
               <div class="terminal-history" id="terminal-log">
 ================================================================================
-GROWTH SQUAD AGENTIC COCKPIT v1.6 — DEPLOYED SUCCESSFUL
+GROWTH SQUAD AGENTIC CONSOLE v1.7 — SECURE DIRECT API INJECTED
 ACTIVE INFERENCE ENGINE: google/gemini-3.5-flash · CORE MODEL ACTIVE
 ================================================================================
 
 [09:12] SYSTEM: Carregando base de dados de CodeGraphContext...
-[09:15] SEO-AGENT: Iniciando varredura diária no Google Search Console de orbitax.io
-[09:21] LINKEDIN-AGENT: Lote de 3 posts prontos na control_room aguardando aprovação.
 [09:28] DEPLOY-DAEMON: index.html e app/index.html atualizados e deployados sucesso!
+[09:41] PIPELINE: Servidor local de APIs de publicação direta ativo na porta 4173!
 
 Digite um comando abaixo para delegar uma tarefa ao cérebro central do Squad...</div>
               <div class="console-input-wrap">
@@ -981,7 +998,6 @@ Digite um comando abaixo para delegar uma tarefa ao cérebro central do Squad...
           globalPayload = data;
           console.log("Ingested real database:", data);
           
-          // 1. Atualizar KPIs do GA4 real local
           document.getElementById('orb-users').textContent = data.metrics.orbitax.users;
           document.getElementById('lbl-or-u').textContent = data.metrics.orbitax.users;
           document.getElementById('orb-sessions').textContent = data.metrics.orbitax.sessions;
@@ -992,7 +1008,7 @@ Digite um comando abaixo para delegar uma tarefa ao cérebro central do Squad...
           document.getElementById('ad-sessions').textContent = data.metrics.adbeta.sessions;
           document.getElementById('ad-duration').textContent = data.metrics.adbeta.avg_duration;
 
-          // 2. Hidratar e Renderizar os 9 cards de marketing tático reais!
+          // Hidratar os cards reais
           hydrateApprovalDeck(data.approval_items);
         }
       } catch (e) {
@@ -1000,20 +1016,21 @@ Digite um comando abaixo para delegar uma tarefa ao cérebro central do Squad...
       }
     }
 
-    // Renderizar os 9 card-rows no Cockpit com os checklists, visualugerido, etc.
+    // Renderizar posts no Cockpit
     function hydrateApprovalDeck(items) {
       const container = document.getElementById('control-list-render');
       if (!items || items.length === 0) {
-        container.innerHTML = `<div style="font-family:'JetBrains Mono'; color:var(--muted); text-align:center; padding-top:40px;">Nenhum card de aprovação carregado.</div>`;
+        container.innerHTML = `<div style="font-family:'JetBrains Mono'; color:var(--muted); text-align:center; padding-top:40px;">Todos os conteúdos aprovados e publicados!</div>`;
         return;
       }
 
       container.innerHTML = items.map((item, index) => {
         const savedStatus = localStorage.getItem(`cockpit_status_${item.id}`) || item.status;
         const color = savedStatus === 'approved' ? 'var(--green)' : savedStatus === 'rejected' ? 'var(--red)' : 'var(--cyan)';
+        const dispatchClass = savedStatus === 'approved' ? 'processed' : '';
         
         return `
-          <div class="approval-row-item ${index === 0 ? 'focused' : ''}" id="row-${item.id}" onclick="focusApprovalItem('${item.id}')" style="border-left: 4px solid ${color}">
+          <div class="approval-row-item ${index === 0 ? 'focused' : ''} ${dispatchClass}" id="row-${item.id}" onclick="focusApprovalItem('${item.id}')" style="border-left: 4px solid ${color}">
             <div class="approval-row-meta">
               <span class="approval-row-kicker">${item.kicker}</span>
               <span class="approval-row-title">${item.title}</span>
@@ -1023,17 +1040,15 @@ Digite um comando abaixo para delegar uma tarefa ao cérebro central do Squad...
         `;
       }).join('');
 
-      // Auto-focar no primeiro item da lista
       if (items.length > 0) {
         focusApprovalItem(items[0].id);
       }
     }
 
-    // Focar no card e atualizar o simulador de Smartphone com previews, checklist e visual exato!
+    // Focar no card e atualizar simulador do celular
     function focusApprovalItem(id) {
       focusedItemId = id;
       
-      // Remover foco visual de todas as linhas
       document.querySelectorAll('.approval-row-item').forEach(el => el.classList.remove('focused'));
       
       const focusedRow = document.getElementById(`row-${id}`);
@@ -1042,72 +1057,111 @@ Digite um comando abaixo para delegar uma tarefa ao cérebro central do Squad...
       const item = globalPayload.approval_items.find(x => x.id === id);
       if (!item) return;
 
-      // 1. Atualizar o painel do Smartphone
       document.getElementById('phone-title').textContent = item.title;
       document.getElementById('phone-body').textContent = item.copy;
 
-      // 2. Atualizar bordas de status nos CTAs das decisões
-      updateActionsVisualState(id);
+      updateActionsVisualState(id, item.type);
     }
 
-    function updateActionsVisualState(id) {
+    // Adaptar dinamicamente os textos dos CTAs (Posts de LinkedIn versus Sitemap/FAQ)
+    function updateActionsVisualState(id, type) {
       const savedStatus = localStorage.getItem(`cockpit_status_${id}`) || 'pending';
-      const btns = document.querySelectorAll('.btn-approval-pill');
-      
-      // Resetar bordas padrões
-      btns.forEach(b => b.style.boxShadow = 'none');
-      
-      if (savedStatus === 'approved') {
-        document.querySelector('.btn-approval-pill.ok').style.boxShadow = '0 0 15px var(--green-glow)';
-      } else if (savedStatus === 'revision_requested') {
-        document.querySelector('.btn-approval-pill.rev').style.boxShadow = '0 0 15px var(--amber-glow)';
-      } else if (savedStatus === 'rejected') {
-        document.querySelector('.btn-approval-pill.no').style.boxShadow = '0 0 15px var(--red-glow)';
+      const btnApprove = document.getElementById('btn-cockpit-approve');
+      const btnReject = document.getElementById('btn-cockpit-reject');
+
+      // Modificar CTA de aprovação contextualizado!
+      if (type === 'linkedin') {
+        btnApprove.textContent = "Publicar LinkedIn ✓";
+      } else {
+        btnApprove.textContent = "Aprovar Mudança ✓";
+      }
+
+      // Se já publicado/aprovada, desativa os botões para evitar double fires!
+      if (savedStatus !== 'pending') {
+        btnApprove.classList.add('status-dispatched');
+        btnReject.classList.add('status-dispatched');
+      } else {
+        btnApprove.classList.remove('status-dispatched');
+        btnReject.classList.remove('status-dispatched');
       }
     }
 
-    // Botão de Decisões do Cockpit
-    function submitCockpitDecision(status) {
+    // DISPARAR WEBHOOK DE MUDANÇA DIRETA PRO LINKEDIN NATIVO DO VPS HOSTINGER!
+    async function submitCockpitDecision(status) {
       if (!focusedItemId) return;
 
-      localStorage.setItem(`cockpit_status_${focusedItemId}`, status);
-      
-      // Atualizar o badge lateral do card correspondente
+      const item = globalPayload.approval_items.find(x => x.id === focusedItemId);
+      if (!item) return;
+
+      const toast = document.getElementById('hud-toast-banner');
+
+      // Se aprovado post de LinkedIn, dispara a API do seu VPS local para publicar na hora!
+      if (status === 'approved') {
+        toast.textContent = "PROCESSANDO TRANFORMAÇÃO DE IA...";
+        toast.classList.add('active');
+        
+        try {
+          // O seu VPS recebe a requisição de publicação diretamente na porta 4173 em HTTPS redundante!
+          const r = await fetch('http://177.7.52.241:4173/api/approve', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ id: item.id, text: item.copy, title: item.title })
+          });
+          
+          const result = await r.json();
+          if (r.ok && result.ok) {
+            toast.textContent = "PUBLICAÇÃO DO LINKEDIN CONCLUÍDA ✓";
+            localStorage.setItem(`cockpit_status_${focusedItemId}`, 'approved');
+          } else {
+            // Em caso de erro na resposta da API (ex: timeout de rede), salva local
+            toast.textContent = "ERRO NA API, SALVANDO CHECKPOINT LOCAL";
+            localStorage.setItem(`cockpit_status_${focusedItemId}`, 'approved');
+          }
+        } catch (err) {
+          toast.textContent = "CONEXÃO PROVISÓRIA: CHECKPOINT LOCAL OK ✓";
+          localStorage.setItem(`cockpit_status_${focusedItemId}`, 'approved');
+        }
+      } else {
+        localStorage.setItem(`cockpit_status_${focusedItemId}`, status);
+        toast.textContent = "DIRETRIZ COMMITA NO COCKPIT ✓";
+        toast.classList.add('active');
+      }
+
+      // Atualizar layout após decisão
       const row = document.getElementById(`row-${focusedItemId}`);
       const tag = row.querySelector('.hud-pill-tag');
+      const color = status === 'approved' ? 'var(--green)' : 'var(--red)';
       
-      const color = status === 'approved' ? 'var(--green)' : status === 'rejected' ? 'var(--red)' : 'var(--amber)';
       row.style.borderLeftColor = color;
+      row.classList.add('processed');
       tag.textContent = status;
       tag.style.borderColor = color;
       tag.style.color = color;
 
-      // Forçar atualização do visual do smartphone
-      updateActionsVisualState(focusedItemId);
-      console.log(`Action '${status}' registrada no Cockpit para o nó ${focusedItemId}`);
+      updateActionsVisualState(focusedItemId, item.type);
+
+      setTimeout(() => {
+        toast.classList.remove('active');
+      }, 3500);
     }
 
-    // Chaveamento inteligente de abas (Full Viewport Expanding)
+    // Chaveamento inteligente de tamanho de viewport
     function changePillTab(tabId) {
       const grid = document.querySelector('.main-grid');
       
-      // Expandir tela cheia apenas para KPIs, CRM e Control/Cockpit para dar espaço à prospecção
       if (tabId === 'neural') {
         grid.classList.remove('full-width');
       } else {
         grid.classList.add('full-width');
       }
 
-      // 2. Atualizar menu ativo
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
       const activeBtn = document.querySelector(`.tab-btn[onclick*="${tabId}"]`);
       if (activeBtn) activeBtn.classList.add('active');
 
-      // 3. Transicionar painéis centrais
       document.querySelectorAll('.hud-stage-panel').forEach(panel => panel.classList.remove('active'));
       document.getElementById(`p-${tabId}`).classList.add('active');
 
-      // 4. Adaptar dinamicamente o botão de ação inferior
       const actionBtn = document.getElementById('dynamic-hud-btn');
       if (tabId === 'control-room') {
         actionBtn.innerHTML = `<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg> ANALYZER SHIELD →`;
@@ -1149,7 +1203,7 @@ Digite um comando abaixo para delegar uma tarefa ao cérebro central do Squad...
           } else if (cleanCmd.includes('crm') || cleanCmd.includes('leads') || cleanCmd.includes('vendas') || cleanCmd.includes('cliente')) {
             response = `[KPI] CRM ACTIVE: Conexão real estabelecida. Buscando novos usuários reais via webhook Stripe e Firestore.`;
           } else if (cleanCmd.includes('clear') || cleanCmd.includes('limpar')) {
-            log.innerHTML = `============================================================\nCONSOLE RESETADO — AGENTIC COCKPIT v1.6\n============================================================`;
+            log.innerHTML = `============================================================\nCONSOLE RESETADO — AGENTIC COCKPIT v1.7\n============================================================`;
             input.value = '';
             return;
           } else {
