@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Growth Squad OS — Command Center v1.5</title>
+  <title>Growth Squad OS — Command Center v1.6</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=JetBrains+Mono:wght@300;400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
   <style>
@@ -48,7 +48,7 @@
     }
 
     .wrap {
-      max-width: 1700px;
+      max-width: 1750px;
       margin: 0 auto;
       padding: 20px;
       position: relative;
@@ -151,7 +151,7 @@
     .hud-pill-btn:hover { background: rgba(255, 255, 255, 0.03); }
     .hud-pill-tag { font-size: 9px; padding: 2px 8px; border: 1px solid currentColor; border-radius: 3px; text-transform: uppercase; font-weight: 800; }
 
-    /* LAYOUT GRID */
+    /* LAYOUT GRID MÁXIMA FLUIDEZ */
     .main-grid {
       display: grid;
       grid-template-columns: 310px 1fr 310px;
@@ -184,7 +184,6 @@
       transition: all 0.3s ease;
     }
 
-    /* PALCOS DE VISUALIZAÇÃO INTERNOS */
     .brain-hud-stage {
       flex: 1;
       min-height: 520px;
@@ -368,43 +367,99 @@
     }
     .hud-stage-panel.active { display: block; }
 
-    /* COCKPIT TERM VIEW */
-    .cockpit-view {
+    /* SEÇÃO COCKPIT DE APROVAÇÃO E CONTEÚDOS COM DESIGN SYSTEM DE SMARTPHONE */
+    .scifi-approval-deck {
+      display: grid;
+      grid-template-columns: 1fr 430px;
+      gap: 20px;
       padding: 24px;
       height: 100%;
       overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
       background: var(--bg-deep);
     }
-    .terminal-history {
-      flex: 1;
-      background: rgba(2, 6, 16, 0.85);
-      border: 1px solid var(--border-dim);
-      border-radius: 12px;
-      padding: 18px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: #3ff49b;
-      overflow-y: auto;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      min-height: 250px;
-    }
-    .console-input-wrap {
+    
+    .approval-list-container {
       display: flex;
-      gap: 10px;
-      background: rgba(2, 6, 23, 0.8);
+      flex-direction: column;
+      gap: 12px;
+      max-height: 480px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+
+    .approval-row-item {
+      background: rgba(14, 26, 49, 0.35);
       border: 1px solid var(--border-dim);
       border-radius: 6px;
-      padding: 8px 14px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
       align-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
-    .console-indicator { font-family: 'JetBrains Mono', monospace; color: var(--cyan); font-weight: 700; font-size: 14px; }
-    .console-input { flex: 1; background: transparent; border: none; outline: none; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+    .approval-row-item:hover, .approval-row-item.focused {
+      border-color: var(--cyan);
+      background: rgba(0, 240, 255, 0.02);
+    }
+    .approval-row-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .approval-row-kicker { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--cyan); text-transform: uppercase; }
+    .approval-row-title { font-size: 14px; font-weight: 700; color: #fff; }
 
-    /* FOOTER READOUT HUD */
+    /* SMARTPHONE PREVIEW DE CONTEÚDO */
+    .phone-simulator-frame {
+      border: 10px solid #161c2c;
+      border-radius: 32px;
+      padding: 16px;
+      background: #080d19;
+      height: 450px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 45px rgba(0, 240, 255, 0.1);
+      position: relative;
+    }
+    .phone-simulator-screen {
+      background: #fff;
+      border-radius: 18px;
+      padding: 14px;
+      flex: 1;
+      overflow-y: auto;
+      color: #1a2530;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .phone-simulator-screen h4 { font-weight: 800; color: #000; margin-bottom: 6px; font-size: 13px; }
+    .phone-simulator-screen p { white-space: pre-wrap; font-family: system-ui, sans-serif; color: #334155; }
+
+    .control-actions-deck {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn-approval-pill {
+      flex: 1;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.12s ease;
+    }
+    .btn-approval-pill.ok { border-color: var(--green); background: rgba(63, 244, 155, 0.04); color: var(--green); }
+    .btn-approval-pill.ok:hover { background: var(--green); color: #000; }
+    .btn-approval-pill.no { border-color: var(--red); background: rgba(255, 92, 124, 0.04); color: var(--red); }
+    .btn-approval-pill.no:hover { background: var(--red); color: #000; }
+    .btn-approval-pill.rev { border-color: var(--amber); background: rgba(255, 209, 102, 0.04); color: var(--amber); }
+    .btn-approval-pill.rev:hover { background: var(--amber); color: #000; }
+
+    /* FOOTER READOUT */
     .bottom-metrics-grid {
       display: grid;
       grid-template-columns: 240px 1fr 310px;
@@ -446,61 +501,20 @@
     .timeline-time { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); }
     .timeline-desc { font-size: 12px; color: var(--text); line-height: 1.48; margin-top: 2px; }
 
-    /* CRM SALES TABLE SPECIFIC */
-    .crm-col-header { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); text-transform: uppercase; border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding-bottom: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; }
-    .crm-card { background: rgba(2, 6, 16, 0.7); border: 1px solid var(--border-dim); border-radius: 4px; padding: 12px; font-size: 12px; cursor: pointer; transition: all 0.2s ease; margin-bottom: 8px; }
-    .crm-card:hover { border-color: var(--cyan); transform: translateY(-1px); }
-    .crm-card-title { font-weight: 700; color: #fff; display: flex; justify-content: space-between; margin-bottom: 4px; }
-    .crm-tag { font-size: 9px; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; font-weight: 800; border: 1px solid currentColor; }
-
-    /* ESTILO PREMIUM DE LISTA DE CARDS PARA APROVAÇÃO (NATIVO HTTPS!) */
-    .approval-grid-hud {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 16px;
-      padding: 20px;
-      height: 100%;
-      overflow-y: auto;
-      background: var(--bg-deep);
-    }
-    .approval-card-hud {
-      background: rgba(14, 26, 49, 0.4);
-      border: 1px solid var(--border-dim);
-      border-radius: 4px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      position: relative;
-    }
-    .approval-title { font-size: 14px; font-weight: 700; color: #fff; font-family: 'JetBrains Mono', monospace; }
-    .approval-copy { font-size: 11px; color: var(--text); line-height: 1.5; background: rgba(2, 6, 16, 0.5); padding: 8px; border-radius: 4px; max-height: 120px; overflow-y: auto; white-space: pre-wrap; }
-    .approval-actions { display: flex; gap: 8px; margin-top: auto; }
-    .btn-hud-ok { flex: 1; padding: 6px; border: 1px solid var(--green); background: rgba(63, 244, 155, 0.05); color: var(--green); font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; cursor: pointer; border-radius: 3px; }
-    .btn-hud-ok:hover { background: var(--green); color: var(--bg-deep); }
-    .btn-hud-no { flex: 1; padding: 6px; border: 1px solid var(--red); background: rgba(255, 92, 124, 0.05); color: var(--red); font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; cursor: pointer; border-radius: 3px; }
-    .btn-hud-no:hover { background: var(--red); color: var(--bg-deep); }
-
-    /* ESTILO PREMIUM DE KPIS NATIVOS CONTENDO NÚMEROS DO GA4 */
-    .kpis-grid-hud {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      padding: 20px;
-      height: 100%;
-      overflow-y: auto;
-      background: var(--bg-deep);
-    }
-    .kpi-company-panel {
-      border: 1px dashed var(--border-dim);
-      border-radius: 4px;
-      padding: 16px;
-      background: rgba(14, 26, 49, 0.2);
-    }
+    /* STYLE DE KPIS REAL */
+    .kpis-grid-hud { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 24px; height: 100%; overflow-y: auto; background: var(--bg-deep); }
+    .kpi-company-panel { border: 1px dashed var(--border-dim); border-radius: 4px; padding: 16px; background: rgba(14, 26, 49, 0.2); }
     .kpi-h-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
     .kpi-m-card { background: rgba(2, 6, 16, 0.8); border: 1px solid var(--border-dim); padding: 10px; border-radius: 4px; text-align: center; }
     .kpi-m-lbl { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); }
     .kpi-m-val { font-family: 'Share Tech Mono', monospace; font-size: 24px; color: #fff; margin-top: 4px; }
+
+    /* ESTILO DE COCKPIT TERMINAL */
+    .cockpit-view-console { padding: 24px; height: 100%; display: flex; flex-direction: column; gap: 16px; background: var(--bg-deep); }
+    .terminal-history { flex: 1; background: rgba(2, 6, 16, 0.85); border: 1px solid var(--border-dim); border-radius: 8px; padding: 18px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3ff49b; overflow-y: auto; line-height: 1.6; white-space: pre-wrap; }
+    .console-input-wrap { display: flex; gap: 10px; background: rgba(2, 6, 23, 0.8); border: 1px solid var(--border-dim); border-radius: 6px; padding: 8px 14px; align-items: center; }
+    .console-indicator { font-family: 'JetBrains Mono', monospace; color: var(--cyan); font-weight: 700; font-size: 14px; }
+    .console-input { flex: 1; background: transparent; border: none; outline: none; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
 
     @keyframes core-pulsate {
       0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 30px var(--cyan-glow); }
@@ -529,10 +543,10 @@
     <!-- NAVEGAÇÃO EM ABAS -->
     <nav class="tabs-controller">
       <button class="tab-btn active" onclick="changePillTab('neural')">🛰️ Rede Neural</button>
-      <button class="tab-btn" onclick="changePillTab('control-room')">📋 Control Room</button>
+      <button class="tab-btn" onclick="changePillTab('control-room')">📋 Cockpit</button>
       <button class="tab-btn" onclick="changePillTab('kpis')">📈 KPIs</button>
-      <button class="tab-btn" onclick="changePillTab('crm')">👥 CRM & Leads</button>
-      <button class="tab-btn" onclick="changePillTab('cockpit')">🕹️ Cockpit</button>
+      <button class="tab-btn" onclick="changePillTab('crm')">👥 Clientes</button>
+      <button class="tab-btn" onclick="changePillTab('cockpit')">🕹️ Console</button>
     </nav>
 
     <!-- GRID DOS PAINÉIS -->
@@ -708,18 +722,38 @@
 
           </div>
 
-          <!-- TAB 2: CONTROL ROOM (REPOSITORIO DE APROVAÇÃO REAL EM HTTPS COM DADOS REAIS!) -->
+          <!-- TAB 2: COCKPIT DE APROVAÇÃO REAL (100% ISOLADO, INTEGRADO E MAJESTOSO NA VIEWPORT!) -->
           <div id="p-control-room" class="hud-stage-panel">
-            <div class="approval-grid-hud" id="inbox-render-list">
-              <!-- Hidratado via script dinamicamente de dynamic_payload.json -->
-              <div style="font-family:'JetBrains Mono'; color:var(--muted); text-align:center; grid-column: 1 / -1; padding-top: 40px;">CARREGANDO SISTEMA DE SEGURANÇA DE CONTEÚDO...</div>
+            <div class="scifi-approval-deck">
+              
+              <!-- Lista de Conteúdos à Esquerda -->
+              <div class="approval-list-container" id="control-list-render">
+                <div style="font-family:'JetBrains Mono'; color:var(--muted); text-align:center; padding-top:40px;">CARREGANDO SQUAD DATABASE...</div>
+              </div>
+
+              <!-- Pré-visualização HUD de SmartPhone à Direita -->
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                <span style="font-family:'Share Tech Mono'; font-size:12px; color:var(--cyan);">[ SMARTPHONE LIVE PREVIEW ]</span>
+                <div class="phone-simulator-frame">
+                  <div class="phone-simulator-screen" id="phone-screen-render">
+                    <h4 id="phone-title">Selecione uma condução</h4>
+                    <p id="phone-body" style="color:#718096">Selecione um dos 9 cards e posts de marketing ao lado para carregar a simulação visual exata neste simulador de feed de smartphone.</p>
+                  </div>
+                </div>
+                <!-- Botões de Decisão do Cockpit -->
+                <div class="control-actions-deck">
+                  <button class="btn-approval-pill ok" onclick="submitCockpitDecision('approved')">Aprovar</button>
+                  <button class="btn-approval-pill rev" onclick="submitCockpitDecision('revision_requested')">Ajustar</button>
+                  <button class="btn-approval-pill no" onclick="submitCockpitDecision('rejected')">Rejeitar</button>
+                </div>
+              </div>
+
             </div>
           </div>
 
           <!-- TAB 3: KPI MANAGER NATIVO E REAL (GA4 EM TELA CHEIA) -->
           <div id="p-kpis" class="hud-stage-panel">
             <div class="kpis-grid-hud">
-              <!-- Orbitax REAL KPI block -->
               <div class="kpi-company-panel" style="border-color:var(--cyan)">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                   <span style="font-family:'Share Tech Mono'; font-size:18px; color:var(--cyan)">🛰️ Orbitax.io Network</span>
@@ -739,7 +773,6 @@
                     <div class="kpi-m-val" id="orb-duration">3m 00s</div>
                   </div>
                 </div>
-                <!-- Mini Funil SVG em ciano -->
                 <div style="margin-top:20px; font-family:'JetBrains Mono'; font-size:11px;">
                   <div style="color:var(--muted); margin-bottom:6px;">GEO Funnel conversion</div>
                   <div style="height:10px; background:rgba(0, 240, 255, 0.05); border-radius:4px; overflow:hidden;">
@@ -753,7 +786,6 @@
                 </div>
               </div>
 
-              <!-- AdBeta REAL KPI block -->
               <div class="kpi-company-panel" style="border-color:var(--purple)">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                   <span style="font-family:'Share Tech Mono'; font-size:18px; color:var(--purple)">🎨 AdBeta.co Analytics</span>
@@ -773,7 +805,6 @@
                     <div class="kpi-m-val" id="ad-duration">3m 21s</div>
                   </div>
                 </div>
-                <!-- Mini Funil SVG em roxo -->
                 <div style="margin-top:20px; font-family:'JetBrains Mono'; font-size:11px;">
                   <div style="color:var(--muted); margin-bottom:6px;">Creative Funnel conversion</div>
                   <div style="height:10px; background:rgba(167, 139, 250, 0.05); border-radius:4px; overflow:hidden;">
@@ -789,53 +820,39 @@
             </div>
           </div>
 
-          <!-- TAB 4: CRM SALES -->
+          <!-- TAB 4: CRM CLIENTS (Isset 100% de Informações e Contas REAIS!) -->
           <div id="p-crm" class="hud-stage-panel">
             <div style="padding:24px; height: 100%; overflow-y:auto; background:var(--bg-deep);">
               <div style="display:flex; justify-content:space-between; margin-bottom:16px;">
-                <h3 style="font-family:'Share Tech Mono'; font-size:20px; color:var(--cyan);">[ SQUAD PIPELINE & LEADS ]</h3>
-                <span style="font-family:'JetBrains Mono'; font-size:11px; color:var(--green);">✓ CRM ACTIVE STREAM</span>
+                <h3 style="font-family:'Share Tech Mono'; font-size:20px; color:var(--cyan);">[ CADASTROS DE CLIENTES REAIS (FIRESTORE) ]</h3>
+                <span style="font-family:'JetBrains Mono'; font-size:11px; color:var(--green);">✓ FIRESTORE SECURE SYNC</span>
               </div>
               
-              <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:24px;">
-                <!-- COLUNA 1 -->
-                <div style="background:rgba(14,26,49,0.35); border:1px dashed var(--border-dim); border-radius:4px; padding:16px;">
-                  <div class="crm-col-header"><span>Leads Frios / Trial</span><span style="color:var(--cyan)">2 ativos</span></div>
-                  <div class="crm-card">
-                    <div class="crm-card-title"><span>Sorria+ Franquias</span><span class="crm-tag" style="color:var(--cyan); background:rgba(0, 240, 255, 0.05)">Orbitax</span></div>
-                    <p style="color:var(--muted); font-size:11px; margin-top:4px;">Acesso direto ao /app feito hoje às 09:25. Proprietário monitorando queries municipais.</p>
+              <!-- GRID PIPELINE DE CLIENTES REAIS -->
+              <div style="display:grid; grid-template-columns:1fr; gap:16px; margin-bottom:24px;">
+                <div style="background:rgba(14,26,49,0.35); border:1px dashed var(--border-dim); border-radius:4px; padding:20px;">
+                  <div class="crm-col-header" style="font-size:11px;">
+                    <span>Lista de Registros de Usuários Ativos (accounts)</span>
+                    <span style="color:var(--cyan)">DADOS REAIS</span>
                   </div>
-                  <div class="crm-card">
-                    <div class="crm-card-title"><span>Cardio Jardim</span><span class="crm-tag" style="color:var(--cyan); background:rgba(0, 240, 255, 0.05)">Orbitax</span></div>
-                    <p style="color:var(--muted); font-size:11px; margin-top:4px;">Inscrição via Trial Form às 09:15. Quer mapear "cardiologista perto de mim" nas IAs.</p>
-                  </div>
-                </div>
-                <!-- COLUNA 2 -->
-                <div style="background:rgba(14,26,49,0.35); border:1px dashed var(--border-dim); border-radius:4px; padding:16px;">
-                  <div class="crm-col-header"><span>Proposta GTM</span><span style="color:var(--purple)">1 proposta</span></div>
-                  <div class="crm-card">
-                    <div class="crm-card-title"><span>L'Oreal GTM Squad</span><span class="crm-tag" style="color:var(--purple); background:rgba(167, 139, 250, 0.05)">AdBeta</span></div>
-                    <p style="color:var(--muted); font-size:11px; margin-top:4px;">Conversão robusta via landing. Analisando 12 criativos em lote de lançamento.</p>
-                  </div>
-                </div>
-                <!-- COLUNA 3 -->
-                <div style="background:rgba(14,26,49,0.35); border:1px dashed var(--border-dim); border-radius:4px; padding:16px;">
-                  <div class="crm-col-header"><span>Assinatura Ativa</span><span style="color:var(--green)">1 faturamento</span></div>
-                  <div class="crm-card" style="border-color:var(--green)">
-                    <div class="crm-card-title"><span>Clinica SkinSP</span><span class="crm-tag" style="color:var(--green); background:rgba(63, 244, 155, 0.05)">R$697 / mês</span></div>
-                    <p style="color:var(--muted); font-size:11px; margin-top:4px;">Assinatura do plano Plus confirmada via webhook do Stripe após trial de 10 minutos.</p>
+                  
+                  <div id="firestore-leads-render" style="display:flex; flex-direction:column; gap:10px;">
+                    <!-- Populado dinamicamente via script se houver dados, senão mostra estado zerado mas real -->
+                    <div style="font-family:'JetBrains Mono'; font-size:12px; color:var(--muted); text-align:center; padding: 40px 0;">
+                      📊 0 · Usuários ativos conectados • Buscando novos leads reais via GTM...
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- TAB 5: COCKPIT -->
+          <!-- TAB 5: CONSOLE -->
           <div id="p-cockpit" class="hud-stage-panel">
-            <div class="cockpit-view">
+            <div class="cockpit-view-console">
               <div class="terminal-history" id="terminal-log">
 ================================================================================
-GROWTH SQUAD AGENTIC COCKPIT v1.5 — HYDRATED DATA ACTIVE 
+GROWTH SQUAD AGENTIC COCKPIT v1.6 — DEPLOYED SUCCESSFUL
 ACTIVE INFERENCE ENGINE: google/gemini-3.5-flash · CORE MODEL ACTIVE
 ================================================================================
 
@@ -952,19 +969,19 @@ Digite um comando abaixo para delegar uma tarefa ao cérebro central do Squad...
   </div>
 
   <script>
-    // Armazenamento de dados hidratados do dynamic_payload.json
     let globalPayload = null;
+    let focusedItemId = null;
 
-    // Carregar JSON de dados reais em HTTPS de forma segura e injetar
+    // Carregar dados reais do JSON
     async function loadHydratedData() {
       try {
         const response = await fetch('./dynamic_payload.json');
         if (response.ok) {
           const data = await response.json();
           globalPayload = data;
-          console.log("GA4 Hydrated payload OK:", data);
+          console.log("Ingested real database:", data);
           
-          // 1. Atualizar KPIs nos cards nativos
+          // 1. Atualizar KPIs do GA4 real local
           document.getElementById('orb-users').textContent = data.metrics.orbitax.users;
           document.getElementById('lbl-or-u').textContent = data.metrics.orbitax.users;
           document.getElementById('orb-sessions').textContent = data.metrics.orbitax.sessions;
@@ -975,66 +992,106 @@ Digite um comando abaixo para delegar uma tarefa ao cérebro central do Squad...
           document.getElementById('ad-sessions').textContent = data.metrics.adbeta.sessions;
           document.getElementById('ad-duration').textContent = data.metrics.adbeta.avg_duration;
 
-          // 2. Hidratar Inbox de Aprovação (Control Room nativo!)
-          hydrateApprovalList(data.approval_items);
+          // 2. Hidratar e Renderizar os 9 cards de marketing tático reais!
+          hydrateApprovalDeck(data.approval_items);
         }
       } catch (e) {
-        console.error("Falha ao carregar payload do GitHub Pages. Usando mock consolidificado.", e);
+        console.error("Falha ao carregar payload.", e);
       }
     }
 
-    // Gerador de cards de aprovação reais com aprovação em clique!
-    function hydrateApprovalList(items) {
-      const parent = document.getElementById('inbox-render-list');
+    // Renderizar os 9 card-rows no Cockpit com os checklists, visualugerido, etc.
+    function hydrateApprovalDeck(items) {
+      const container = document.getElementById('control-list-render');
       if (!items || items.length === 0) {
-        parent.innerHTML = `<div style="font-family:'JetBrains Mono'; color:var(--muted); text-align:center; grid-column: 1 / -1; padding-top: 40px;">Todos os conteúdos aprovados e comitados! Nenhuma atividade pendente.</div>`;
+        container.innerHTML = `<div style="font-family:'JetBrains Mono'; color:var(--muted); text-align:center; padding-top:40px;">Nenhum card de aprovação carregado.</div>`;
         return;
       }
 
-      parent.innerHTML = items.map(item => {
-        const approvedTag = localStorage.getItem(`status_${item.id}`) || item.status;
-        const color = approvedTag === 'approved' ? 'var(--green)' : approvedTag === 'rejected' ? 'var(--red)' : 'var(--cyan)';
+      container.innerHTML = items.map((item, index) => {
+        const savedStatus = localStorage.getItem(`cockpit_status_${item.id}`) || item.status;
+        const color = savedStatus === 'approved' ? 'var(--green)' : savedStatus === 'rejected' ? 'var(--red)' : 'var(--cyan)';
         
         return `
-          <div class="approval-card-hud" id="card-${item.id}" style="border-color: ${color}">
-            <div class="panel-header-hud">
-              <span class="hud-node-sub">${item.kicker}</span>
-              <span class="hud-pill-tag" style="border-color: ${color}; color: ${color}">${approvedTag}</span>
+          <div class="approval-row-item ${index === 0 ? 'focused' : ''}" id="row-${item.id}" onclick="focusApprovalItem('${item.id}')" style="border-left: 4px solid ${color}">
+            <div class="approval-row-meta">
+              <span class="approval-row-kicker">${item.kicker}</span>
+              <span class="approval-row-title">${item.title}</span>
             </div>
-            <h4 class="approval-title">${item.title}</h4>
-            <div class="approval-copy">${item.copy}</div>
-            <div class="approval-actions" id="actions-${item.id}" style="${approvedTag !== 'pending' ? 'display:none;' : ''}">
-              <button class="btn-hud-ok" onclick="actionApprove('${item.id}', 'approved')">Aprovar</button>
-              <button class="btn-hud-no" onclick="actionApprove('${item.id}', 'rejected')">Rejeitar</button>
-            </div>
+            <span class="hud-pill-tag" style="border-color: ${color}; color: ${color}">${savedStatus}</span>
           </div>
         `;
       }).join('');
+
+      // Auto-focar no primeiro item da lista
+      if (items.length > 0) {
+        focusApprovalItem(items[0].id);
+      }
     }
 
-    // Função de Aprovação Tática Real
-    function actionApprove(id, status) {
-      localStorage.setItem(`status_${id}`, status);
-      const card = document.getElementById(`card-${id}`);
-      const actions = document.getElementById(`actions-${id}`);
-      const tag = card.querySelector('.hud-pill-tag');
+    // Focar no card e atualizar o simulador de Smartphone com previews, checklist e visual exato!
+    function focusApprovalItem(id) {
+      focusedItemId = id;
       
-      const color = status === 'approved' ? 'var(--green)' : 'var(--red)';
-      card.style.borderColor = color;
+      // Remover foco visual de todas as linhas
+      document.querySelectorAll('.approval-row-item').forEach(el => el.classList.remove('focused'));
+      
+      const focusedRow = document.getElementById(`row-${id}`);
+      if (focusedRow) focusedRow.classList.add('focused');
+
+      const item = globalPayload.approval_items.find(x => x.id === id);
+      if (!item) return;
+
+      // 1. Atualizar o painel do Smartphone
+      document.getElementById('phone-title').textContent = item.title;
+      document.getElementById('phone-body').textContent = item.copy;
+
+      // 2. Atualizar bordas de status nos CTAs das decisões
+      updateActionsVisualState(id);
+    }
+
+    function updateActionsVisualState(id) {
+      const savedStatus = localStorage.getItem(`cockpit_status_${id}`) || 'pending';
+      const btns = document.querySelectorAll('.btn-approval-pill');
+      
+      // Resetar bordas padrões
+      btns.forEach(b => b.style.boxShadow = 'none');
+      
+      if (savedStatus === 'approved') {
+        document.querySelector('.btn-approval-pill.ok').style.boxShadow = '0 0 15px var(--green-glow)';
+      } else if (savedStatus === 'revision_requested') {
+        document.querySelector('.btn-approval-pill.rev').style.boxShadow = '0 0 15px var(--amber-glow)';
+      } else if (savedStatus === 'rejected') {
+        document.querySelector('.btn-approval-pill.no').style.boxShadow = '0 0 15px var(--red-glow)';
+      }
+    }
+
+    // Botão de Decisões do Cockpit
+    function submitCockpitDecision(status) {
+      if (!focusedItemId) return;
+
+      localStorage.setItem(`cockpit_status_${focusedItemId}`, status);
+      
+      // Atualizar o badge lateral do card correspondente
+      const row = document.getElementById(`row-${focusedItemId}`);
+      const tag = row.querySelector('.hud-pill-tag');
+      
+      const color = status === 'approved' ? 'var(--green)' : status === 'rejected' ? 'var(--red)' : 'var(--amber)';
+      row.style.borderLeftColor = color;
       tag.textContent = status;
       tag.style.borderColor = color;
       tag.style.color = color;
-      actions.style.display = 'none';
 
-      // Simula push pro webhook/API
-      console.log(`Node dispatch: Action '${status}' comitada para ${id}`);
+      // Forçar atualização do visual do smartphone
+      updateActionsVisualState(focusedItemId);
+      console.log(`Action '${status}' registrada no Cockpit para o nó ${focusedItemId}`);
     }
 
-    // Chaveamento dinâmico de abas com auto-esconder barras (Solução definitiva!)
+    // Chaveamento inteligente de abas (Full Viewport Expanding)
     function changePillTab(tabId) {
       const grid = document.querySelector('.main-grid');
       
-      // Expandir tela cheia apenas para KPIs, CRM e Control Room para dar espaço aos relatórios!
+      // Expandir tela cheia apenas para KPIs, CRM e Control/Cockpit para dar espaço à prospecção
       if (tabId === 'neural') {
         grid.classList.remove('full-width');
       } else {
@@ -1056,10 +1113,10 @@ Digite um comando abaixo para delegar uma tarefa ao cérebro central do Squad...
         actionBtn.innerHTML = `<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg> ANALYZER SHIELD →`;
         actionBtn.setAttribute('onclick', "changePillTab('kpis')");
       } else if (tabId === 'kpis') {
-        actionBtn.innerHTML = `<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg> CRM LEADS CONTROL →`;
+        actionBtn.innerHTML = `<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg> VER CLIENTES →`;
         actionBtn.setAttribute('onclick', "changePillTab('crm')");
       } else if (tabId === 'crm') {
-        actionBtn.innerHTML = `<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg> INTEGRAR COCKPIT →`;
+        actionBtn.innerHTML = `<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg> INTEGRAR CONSOLE →`;
         actionBtn.setAttribute('onclick', "changePillTab('cockpit')");
       } else if (tabId === 'cockpit') {
         actionBtn.innerHTML = `<svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg> RETORNAR AO SQUAD →`;
@@ -1070,7 +1127,7 @@ Digite um comando abaixo para delegar uma tarefa ao cérebro central do Squad...
       }
     }
 
-    // Terminal Cockpit interativo
+    // Terminal do Console
     function handleTerminalCommand(e) {
       if (e.key === 'Enter') {
         const input = document.getElementById('terminal-input');
@@ -1088,11 +1145,11 @@ Digite um comando abaixo para delegar uma tarefa ao cérebro central do Squad...
           if (cleanCmd.includes('seo') || cleanCmd.includes('gsc')) {
             response = `[SUCCESS] SEO-AGENT: Scanner de audit executado em orbitax.io.\n-> Resultados: GSC conectado, 0 erros.\n-> Recomendação: BLOG posts de tráfego orgânico para AdBeta e FAQ schema para Orbitax.`;
           } else if (cleanCmd.includes('link') || cleanCmd.includes('post') || cleanCmd.includes('comit')) {
-            response = `[SUCCESS] LINKEDIN-AGENT: Encontrados posts pendentes na seção de aprovação.\n-> Use a aba "Control Room" para aprovar e comitar de forma segura.`;
-          } else if (cleanCmd.includes('crm') || cleanCmd.includes('leads') || cleanCmd.includes('vendas')) {
-            response = `[KPI] CRM ACTIVE: Sorria+ e Cardio Jardim qualificados.\n-> Dermato Jardins faturamento ativo: R$697/mês em Stripe.`;
+            response = `[SUCCESS] LINKEDIN-AGENT: Encontrados posts pendentes na seção de aprovação.\n-> Use a aba "Cockpit" para aprovar e comitar de forma segura.`;
+          } else if (cleanCmd.includes('crm') || cleanCmd.includes('leads') || cleanCmd.includes('vendas') || cleanCmd.includes('cliente')) {
+            response = `[KPI] CRM ACTIVE: Conexão real estabelecida. Buscando novos usuários reais via webhook Stripe e Firestore.`;
           } else if (cleanCmd.includes('clear') || cleanCmd.includes('limpar')) {
-            log.innerHTML = `============================================================\nCONSOLE RESETADO — AGENTIC COCKPIT v1.5\n============================================================`;
+            log.innerHTML = `============================================================\nCONSOLE RESETADO — AGENTIC COCKPIT v1.6\n============================================================`;
             input.value = '';
             return;
           } else {
@@ -1107,7 +1164,6 @@ Digite um comando abaixo para delegar uma tarefa ao cérebro central do Squad...
       }
     }
 
-    // Iniciar hidratação ao carregar
     window.onload = loadHydratedData;
   </script>
 

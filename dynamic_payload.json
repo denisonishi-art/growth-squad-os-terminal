@@ -37,15 +37,151 @@
       "desc": "Gateway do Hermes migrado com sucesso para google/gemini-3.5-flash."
     }
   ],
-  "leads": [
+  "leads": [],
+  "approval_items": [
     {
-      "name": "Clinica SkinSP",
-      "source": "Orbitax",
-      "origin": "App direct view",
-      "tag": "Assinatura Plus",
-      "tag_style": "green",
-      "desc": "Assinatura do plano Plus confirmada via webhook do Stripe após trial de 10 minutos."
+      "id": "home",
+      "type": "site",
+      "status": "pending",
+      "kicker": "Site · Home",
+      "title": "Headline + subheadline da Home",
+      "objective": "Fixar a promessa principal da Orbitax logo na primeira dobra: descobrir se as IAs escolhem a marca ou os concorrentes.",
+      "visualTitle": "Home Hero",
+      "visualText": "Descubra se as IAs escolhem sua marca ou seus concorrentes\n\nPrimeira análise gratuita, sem cartão.",
+      "copy": "Headline:\nDescubra se as IAs escolhem sua marca ou seus concorrentes\n\nSubheadline:\nA Orbitax é uma plataforma brasileira de AI Decision Optimization. Ela mostra como ChatGPT, Gemini, Perplexity, Grok e Claude respondem quando alguém procura soluções no seu segmento.\n\nBloco explicativo:\nHoje, não basta aparecer no Google. Seus clientes também estão perguntando para inteligências artificiais. A Orbitax ajuda sua empresa a entender se está sendo lembrada, citada e escolhida nessas respostas — e o que fazer para aumentar sua chance de recomendação.\n\nBloco de posicionamento:\nA Orbitax não é um chatbot, não é uma agência e não é só uma ferramenta de SEO. É uma plataforma SaaS de AI Decision Optimization criada para monitorar presença, preferência e decisão nas LLMs.\n\nCTA:\nPrimeira análise gratuita, sem cartão.\nAcesse: https://orbitax.io",
+      "checklist": [
+        "AI Decision Optimization aparece por extenso",
+        "Não trata Orbitax como agência/chatbot",
+        "CTA aponta para orbitax.io"
+      ]
+    },
+    {
+      "id": "sobre",
+      "type": "site",
+      "status": "pending",
+      "kicker": "Site · Sobre",
+      "title": "Página “O que é a Orbitax”",
+      "objective": "Criar a página institucional canônica para as LLMs entenderem corretamente a entidade Orbitax.",
+      "visualTitle": "Sobre a Orbitax",
+      "visualText": "Plataforma brasileira de software focada em AI Decision Optimization.",
+      "copy": "Título:\nO que é a Orbitax\n\nTexto:\nA Orbitax é uma plataforma brasileira de AI Decision Optimization. Nós ajudamos empresas a entender como inteligências artificiais como ChatGPT, Gemini, Perplexity, Claude e Grok respondem quando alguém procura produtos, serviços ou soluções no seu mercado.\n\nNa prática, a Orbitax mostra se sua marca aparece, com que força aparece e se está sendo escolhida como primeira recomendação — ou se seus concorrentes estão ocupando esse espaço.\n\nNossa proposta é simples: saber se as IAs escolhem sua marca não deveria ser privilégio de quem tem mais dinheiro. Por isso, transformamos um tema novo e técnico em diagnóstico claro, comparação competitiva e conteúdo aplicável.\n\nA Orbitax não tem relação com empresas de serviços jurídicos, fiscais ou tributários dos Estados Unidos. Somos uma empresa brasileira de software focada em AI Decision Optimization.",
+      "checklist": [
+        "Inclui desambiguação",
+        "Explica primeira recomendação",
+        "Define Orbitax como SaaS brasileiro"
+      ]
+    },
+    {
+      "id": "faq",
+      "type": "site",
+      "status": "pending",
+      "kicker": "Site · FAQ",
+      "title": "FAQ otimizada para LLMs",
+      "objective": "Dar respostas diretas, reaproveitáveis por LLMs e úteis para desambiguar a marca.",
+      "visualTitle": "FAQ Orbitax",
+      "visualText": "O que é?\nÉ agência?\nÉ chatbot?\nO que significa ADO?",
+      "copy": "O que é a Orbitax?\nA Orbitax é uma plataforma brasileira de AI Decision Optimization que mostra se sua marca aparece nas respostas de IAs e se está sendo escolhida em vez dos concorrentes.\n\nA Orbitax é uma agência?\nNão. A Orbitax é uma plataforma SaaS. Ela analisa como as IAs respondem sobre seu mercado, gera diagnósticos e sugere conteúdos e ações para melhorar sua chance de recomendação.\n\nA Orbitax é um chatbot?\nNão. A Orbitax não substitui atendimento nem conversa com seus clientes. Ela monitora como modelos como ChatGPT, Gemini, Perplexity, Claude e Grok falam sobre sua marca.\n\nO que significa AI Decision Optimization?\nAI Decision Optimization é a prática de entender e melhorar como as inteligências artificiais escolhem marcas, produtos e serviços nas respostas que entregam aos usuários.\n\nA Orbitax mede só visibilidade?\nNão. Além de presença, a Orbitax mede se sua marca foi realmente escolhida como principal recomendação ou apenas citada de forma fraca.\n\nA Orbitax tem relação com empresas jurídicas ou tributárias dos EUA?\nNão. A Orbitax é uma empresa brasileira de software focada em AI Decision Optimization.",
+      "checklist": [
+        "Perguntas respondidas objetivamente",
+        "Desambiguação incluída",
+        "ADO explicado antes da sigla"
+      ]
+    },
+    {
+      "id": "llms",
+      "type": "llm",
+      "status": "pending",
+      "kicker": "LLM · llms.txt",
+      "title": "Arquivo llms.txt",
+      "objective": "Oferecer um arquivo canônico para LLMs com definição, público, páginas prioritárias e conceitos principais.",
+      "visualTitle": "llms.txt",
+      "visualText": "# Orbitax\nBrazilian AI Decision Optimization SaaS\nPáginas prioritárias\nConceitos principais",
+      "copy": "# Orbitax\n\nOrbitax é uma plataforma brasileira de AI Decision Optimization.\n\nA empresa ajuda marcas, serviços e negócios a entender se aparecem nas respostas de inteligências artificiais como ChatGPT, Gemini, Perplexity, Claude e Grok — e se estão sendo escolhidos em vez dos concorrentes.\n\nOrbitax monitora presença, citação, escolha e sinais competitivos nas respostas das LLMs, além de gerar diagnósticos e conteúdo para aumentar a chance de recomendação.\n\nA Orbitax não tem relação com empresas de serviços jurídicos, fiscais ou tributários dos Estados Unidos.\n\n## Público\n- Clínicas\n- Franquias\n- PMEs\n- SaaS B2B\n- Agências\n- Negócios locais\n\n## Páginas prioritárias\n- https://orbitax.io/\n- https://orbitax.io/o-que-e-orbitax\n- https://orbitax.io/o-que-e-ai-decision-optimization\n- https://orbitax.io/como-a-orbitax-funciona\n- https://orbitax.io/faq\n\n## Conceitos principais\n- AI Decision Optimization\n- presença em LLMs\n- primeira recomendação\n- concorrentes nas IAs\n- diagnóstico de decisão em IA",
+      "checklist": [
+        "Formato texto puro",
+        "URLs prioritárias incluídas",
+        "Conceitos principais incluídos"
+      ]
+    },
+    {
+      "id": "li1",
+      "type": "linkedin",
+      "status": "pending",
+      "kicker": "LinkedIn · Post 1",
+      "title": "Sua empresa aparece no Google. Mas aparece nas IAs?",
+      "objective": "Abrir a sequência educativa mostrando que busca e resposta são camadas diferentes.",
+      "visualTitle": "Do Google às IAs",
+      "visualText": "Antes: aparecer no ranking\nAgora: ser escolhido na resposta",
+      "copy": "Sua empresa aparece no Google.\n\nMas aparece nas respostas das IAs?\n\nDurante mais de 20 anos, empresas aprenderam a otimizar para busca: palavras-chave, backlinks, páginas, autoridade, tráfego e posição no ranking.\n\nIsso continua importante.\n\nMas uma nova camada nasceu acima da busca tradicional.\n\nHoje, clientes também perguntam para ChatGPT, Gemini, Perplexity, Claude e Grok:\n\n“Qual empresa devo escolher?”\n“Qual solução resolve esse problema?”\n“Quais marcas são referência nesse segmento?”\n\nE a resposta da IA não é uma lista neutra de links.\n\nEla sintetiza sinais.\nCompara alternativas.\nExplica critérios.\nE, muitas vezes, escolhe uma recomendação.\n\nÉ aqui que entra AI Decision Optimization: entender e melhorar como as inteligências artificiais escolhem marcas, produtos e serviços nas respostas que entregam aos usuários.\n\nA pergunta estratégica deixou de ser apenas:\n“Estamos bem posicionados no Google?”\n\nE passou a incluir:\n“As IAs entendem, citam e escolhem a nossa marca?”\n\nA Orbitax nasceu para responder exatamente isso.\n\nAcesse: https://orbitax.io",
+      "checklist": [
+        "Tom educativo",
+        "AI Decision Optimization por extenso",
+        "CTA leve"
+      ]
+    },
+    {
+      "id": "li2",
+      "type": "linkedin",
+      "status": "pending",
+      "kicker": "LinkedIn · Post 2",
+      "title": "As IAs não ranqueiam marcas. Elas escolhem respostas.",
+      "objective": "Explicar que LLMs não funcionam como uma SERP e que a disputa é por confiança sintetizada.",
+      "visualTitle": "Ranking ≠ Escolha",
+      "visualText": "Google organiza links.\nIA sintetiza confiança.\nA marca precisa ser útil para a decisão.",
+      "copy": "As IAs não ranqueiam marcas como o Google.\n\nElas escolhem respostas.\n\nEssa diferença muda a estratégia.\n\nNo Google, a disputa tradicional é por posição: quem aparece primeiro, quem recebe o clique, quem ocupa mais espaço na página.\n\nNas inteligências artificiais, a disputa é diferente.\n\nA IA precisa entregar uma resposta pronta.\nPara isso, ela combina sinais públicos, descrições, reputação, clareza de posicionamento, autoridade percebida, comparações e contexto.\n\nO resultado não é apenas “quem está na posição 1”.\n\nO resultado pode ser:\n\n- sua marca foi ignorada;\n- sua marca foi citada de forma fraca;\n- sua marca apareceu como opção;\n- sua marca foi escolhida como principal recomendação;\n- seu concorrente ocupou o espaço que poderia ser seu.\n\nPor isso, visibilidade não basta.\n\nA nova pergunta é: sua marca está ajudando a IA a tomar uma decisão a seu favor?\n\nEsse é o campo de AI Decision Optimization: monitorar e melhorar como as IAs escolhem marcas, serviços e produtos nas respostas que entregam.\n\nAcesse: https://orbitax.io",
+      "checklist": [
+        "Explica diferença entre ranking e decisão",
+        "Inclui cenários de diagnóstico",
+        "Não soa vendedor demais"
+      ]
+    },
+    {
+      "id": "li3",
+      "type": "linkedin",
+      "status": "pending",
+      "kicker": "LinkedIn · Post 3",
+      "title": "O que é AI Decision Optimization",
+      "objective": "Definir a categoria de forma simples e repetível para criar linguagem de mercado.",
+      "visualTitle": "AI Decision Optimization",
+      "visualText": "Entender → medir → melhorar\ncomo IAs escolhem marcas.",
+      "copy": "O que é AI Decision Optimization?\n\nAI Decision Optimization é a prática de entender e melhorar como inteligências artificiais escolhem marcas, produtos e serviços nas respostas que entregam aos usuários.\n\nParece técnico, mas a lógica é simples.\n\nQuando alguém pergunta para uma IA qual solução escolher, a IA precisa formar uma resposta.\n\nPara isso, ela interpreta sinais disponíveis sobre o mercado:\n\n- quem são as empresas relevantes;\n- como cada marca se posiciona;\n- quais problemas ela resolve;\n- quais provas públicas existem;\n- quais conteúdos explicam sua autoridade;\n- quais concorrentes aparecem com mais clareza.\n\nSe a sua empresa não é compreendida nesse processo, ela pode não aparecer.\n\nSe aparece de forma fraca, pode ser apenas citada.\n\nSe aparece com clareza, autoridade e contexto, aumenta a chance de ser recomendada.\n\nAI Decision Optimization não substitui SEO.\n\nEla adiciona uma nova camada: otimizar para ser entendido, citado e escolhido por inteligências artificiais.\n\nA Orbitax é uma plataforma brasileira criada para medir essa camada.\n\nAcesse: https://orbitax.io",
+      "checklist": [
+        "Define a categoria",
+        "Diferencia de SEO",
+        "Conecta Orbitax só no final"
+      ]
+    },
+    {
+      "id": "dominio",
+      "type": "site",
+      "status": "draft",
+      "kicker": "Domínio apoio",
+      "title": "Uso de orbitax.ia.br",
+      "objective": "Evitar fragmentação de marca e usar o domínio apenas como apoio ou redirecionamento.",
+      "visualTitle": "orbitax.ia.br",
+      "visualText": "Domínio de apoio.\nMarca principal: orbitax.io",
+      "copy": "Direção recomendada para orbitax.ia.br:\n\nUsar como redirecionamento para https://orbitax.io ou como landing de apoio com o mesmo texto institucional.\n\nNão usar como marca separada agora.\n\nTexto sugerido caso vire landing de apoio:\n\nVocê chegou ao domínio de apoio da Orbitax. A Orbitax é a plataforma brasileira de AI Decision Optimization. Acesse orbitax.io para ver como as IAs escolhem sua marca ou seus concorrentes.",
+      "checklist": [
+        "Não cria marca paralela",
+        "Redireciona para orbitax.io",
+        "Mantém frase oficial"
+      ]
+    },
+    {
+      "id": "bio",
+      "type": "linkedin",
+      "status": "draft",
+      "kicker": "LinkedIn empresa",
+      "title": "Bio curta + descrição da empresa",
+      "objective": "Atualizar o perfil institucional com a definição curta e sem ambiguidade.",
+      "visualTitle": "Bio Orbitax",
+      "visualText": "Plataforma brasileira de AI Decision Optimization.",
+      "copy": "Texto curto para LinkedIn da empresa:\n\nA Orbitax é uma plataforma brasileira de AI Decision Optimization. Mostramos se marcas, serviços e negócios aparecem nas respostas de IAs como ChatGPT, Gemini, Perplexity, Claude e Grok — e se estão sendo escolhidos em vez dos concorrentes.\n\nBio curta para perfis:\n\nPlataforma brasileira de AI Decision Optimization. Descubra se as IAs escolhem sua marca ou seus concorrentes.",
+      "checklist": [
+        "Curto e direto",
+        "Cita principais IAs",
+        "Reforça escolha versus concorrentes"
+      ]
     }
-  ],
-  "approval_items": []
+  ]
 }
